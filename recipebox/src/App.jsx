@@ -10,6 +10,7 @@ function App() {
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [favourites, setFavourites] = useState([]);
+  const [showFavourites, setShowFavourites] = useState(false);
 
 function toggleFavourite(id) {
   setFavourites(
@@ -22,7 +23,8 @@ function toggleFavourite(id) {
 const visibleRecipes = recipes.filter(
   (recipe) =>
     recipe.name.toLowerCase().includes(search.toLowerCase()) &&
-    (category === "All" || recipe.category === category)
+    (category === "All" || recipe.category === category) &&
+    (!showFavourites || favourites.includes(recipe.id))
 );
   return (
     <main>
@@ -35,6 +37,12 @@ const visibleRecipes = recipes.filter(
     </button>
   ))}
 </div>
+<label>
+  <input type="checkbox" checked={showFavourites} onChange={(e) => setShowFavourites(e.target.checked)} />
+  Show favourites only
+</label>
+
+{visibleRecipes.length === 0 && <p>No recipes found.</p>}
       <div className="grid">
         {visibleRecipes.map((recipe) => (
           <RecipeCard key={recipe.id} {...recipe}
