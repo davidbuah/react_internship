@@ -2,3 +2,5 @@ body { font-family: sans-serif; margin: 0; padding: 1rem; }
 .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
 .card img { width: 100%; height: 160px; object-fit: cover; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.filters .active { background: #222; color: white; }
