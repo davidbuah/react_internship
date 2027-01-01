@@ -9,6 +9,15 @@ const categories = ["All", "Breakfast", "Lunch", "Dinner", "Dessert"];
 function App() {
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const [favourites, setFavourites] = useState([]);
+
+function toggleFavourite(id) {
+  setFavourites(
+    favourites.includes(id)
+      ? favourites.filter((f) => f !== id)
+      : [...favourites, id]
+  );
+}
 
 const visibleRecipes = recipes.filter(
   (recipe) =>
@@ -28,7 +37,9 @@ const visibleRecipes = recipes.filter(
 </div>
       <div className="grid">
         {visibleRecipes.map((recipe) => (
-          <RecipeCard key={recipe.id} {...recipe} />
+          <RecipeCard key={recipe.id} {...recipe}
+          isFavourite={favourites.includes(recipe.id)}
+onToggle={() => toggleFavourite(recipe.id)} />
         ))}
       </div>
     </main>
